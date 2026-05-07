@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "author": "Luis",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 14.3, "left": 4.6, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht", "top": 57.9, "left": 541.8, "attrs": {} },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_pu",
+      "top": 167.15,
+      "left": 163.2,
+      "attrs": { "value": "10000" }
+    },
+    { "type": "wokwi-mpu6050", "id": "mpu", "top": 243.82, "left": 184.72, "attrs": {} },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot",
+      "top": -10.9,
+      "left": 316.6,
+      "attrs": { "value": "0" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_hb",
+      "top": -234,
+      "left": 224.6,
+      "attrs": { "color": "green", "label": "HEARTBEAT" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_hb",
+      "top": -43.2,
+      "left": 220.25,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_alarm",
+      "top": -234,
+      "left": -53.8,
+      "attrs": { "color": "red", "label": "OVERHEAT >70C" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_alarm",
+      "top": -33.6,
+      "left": -58.15,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:3V3", "dht:VCC", "red", [] ],
+    [ "esp:GND.1", "dht:GND", "black", [] ],
+    [ "esp:D15", "dht:SDA", "green", [] ],
+    [ "dht:SDA", "r_pu:1", "green", [] ],
+    [ "r_pu:2", "esp:3V3", "red", [] ],
+    [ "esp:3V3", "mpu:VCC", "red", [] ],
+    [ "esp:GND.2", "mpu:GND", "black", [] ],
+    [ "esp:D21", "mpu:SDA", "blue", [] ],
+    [ "esp:D22", "mpu:SCL", "yellow", [] ],
+    [ "esp:3V3", "pot:VCC", "red", [] ],
+    [ "esp:GND.1", "pot:GND", "black", [] ],
+    [ "esp:D34", "pot:SIG", "purple", [] ],
+    [ "esp:D2", "r_hb:1", "green", [] ],
+    [ "r_hb:2", "led_hb:A", "green", [] ],
+    [ "led_hb:C", "esp:GND.1", "black", [] ],
+    [ "esp:D4", "r_alarm:1", "red", [] ],
+    [ "r_alarm:2", "led_alarm:A", "red", [] ],
+    [ "led_alarm:C", "esp:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}

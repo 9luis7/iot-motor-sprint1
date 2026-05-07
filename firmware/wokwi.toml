@@ -1,0 +1,6 @@
+# Wokwi VSCode extension config
+# Tells Wokwi where to find the PlatformIO build artifacts.
+[wokwi]
+version = 1
+firmware = '.pio/build/esp32dev/firmware.bin'
+elf      = '.pio/build/esp32dev/firmware.elf'

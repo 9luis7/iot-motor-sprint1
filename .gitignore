@@ -1,0 +1,42 @@
+# =============================================================
+#  Sprint 1 — gitignore
+# =============================================================
+
+# ---- Secrets (NEVER commit) ---------------------------------
+# Match secrets.h at any depth, plus the .env family.
+**/secrets.h
+!**/secrets.h.example
+.env
+.env.*
+!.env.example
+
+# ---- PlatformIO build artifacts -----------------------------
+firmware/.pio/
+firmware/.pioenvs/
+firmware/.piolibdeps/
+
+# ---- Editor / IDE -------------------------------------------
+.vscode/
+firmware/.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---- Python (n8n helpers, scripts) --------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# ---- OS junk ------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Logs / temp --------------------------------------------
+*.log
+*.tmp
+logs/

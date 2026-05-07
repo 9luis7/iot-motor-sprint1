@@ -1,0 +1,72 @@
+{
+  "name": "Sprint1 - Webhook to Supabase",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "sprint1-telemetry",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "node-webhook",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "sprint1-telemetry"
+    },
+    {
+      "parameters": {
+        "functionCode": "// Webhook payload may be at $json (top-level) or $json.body\n// depending on n8n version — handle both.\nconst raw = $input.item.json;\nconst p = raw.body || raw;\nif (p == null || typeof p !== 'object') {\n  throw new Error('Empty payload');\n}\nif (!p.tag || !p.ts) {\n  throw new Error('Missing required fields tag/ts');\n}\nreturn {\n  json: {\n    asset_tag:   String(p.tag),\n    ts:          String(p.ts),\n    temperature: Number(p.temperature),\n    current:     Number(p.current),\n    vibration:   Number(p.vibration)\n  }\n};"
+      },
+      "id": "node-validate",
+      "name": "Validate & Map",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "tableId": "readings",
+        "fieldsUi": {
+          "fieldValues": [
+            { "fieldId": "asset_tag",   "fieldValue": "={{$json.asset_tag}}" },
+            { "fieldId": "ts",          "fieldValue": "={{$json.ts}}" },
+            { "fieldId": "temperature", "fieldValue": "={{$json.temperature}}" },
+            { "fieldId": "current",     "fieldValue": "={{$json.current}}" },
+            { "fieldId": "vibration",   "fieldValue": "={{$json.vibration}}" }
+          ]
+        }
+      },
+      "id": "node-supabase-insert",
+      "name": "Supabase Insert",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [720, 300],
+      "credentials": {
+        "supabaseApi": {
+          "id": "REPLACE_WITH_SUPABASE_CRED_ID",
+          "name": "Supabase project"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [ { "node": "Validate & Map", "type": "main", "index": 0 } ]
+      ]
+    },
+    "Validate & Map": {
+      "main": [
+        [ { "node": "Supabase Insert", "type": "main", "index": 0 } ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "version": 1
+}
